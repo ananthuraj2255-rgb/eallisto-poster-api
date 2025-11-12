@@ -3,6 +3,7 @@ import path from "path";
 import fs from "fs-extra";
 import { fileURLToPath } from "url";
 import { getLogoForCompany, formatDate } from "../utils/helpers.js";
+
 // ✅ Proxy all external image URLs through Weserv to avoid Chromium decode errors
 function getSafeImageUrl(url) {
   if (!url) return "";
@@ -15,12 +16,12 @@ function getSafeImageUrl(url) {
   return url; // local path
 }
 
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export async function renderPoster({ company, headline, description, imageUrl, theme = "dark" }) {
   console.log("🧩 Step 1: Starting Puppeteer render for", company);
+  console.log("🎨 Injecting theme:", theme);
 
   const browser = await puppeteer.launch({
     headless: true,
@@ -36,12 +37,22 @@ export async function renderPoster({ company, headline, description, imageUrl, t
   const dateStr = formatDate();
 
   console.log("🧩 Step 3: Preparing HTML...");
+  const safeImage = getSafeImageUrl(imageUrl);
+
+  // ✅ Add inline CSS fix for Puppeteer (white Prime for light theme)
+  const themeFixCSS = `
+    <style>
+      .wordmark.wordmark--light .w-b { color: #E53935 !important; }
+      .wordmark.wordmark--light .w-prime,
+      .wordmark.wordmark--light .w-eallisto { color: #ffffff !important; }
+      .wordmark.wordmark--dark .w-prime,
+      .wordmark.wordmark--dark .w-eallisto { color: #203354 !important; }
+    </style>
+  `;
+
   const filledHTML = htmlTemplate
-    .replace("{{CSS}}", `<style>${css}</style>`)
-      // ✅ Wrap external URLs with a safe image proxy
-    .replace("{{IMAGE_URL}}", imageUrl.startsWith("http") 
-      ? `https://images.weserv.nl/?url=${encodeURIComponent(imageUrl.replace(/^https?:\/\//, ""))}&w=1600&output=jpg`
-      : imageUrl)
+    .replace("{{CSS}}", `<style>${css}</style>${themeFixCSS}`)
+    .replace("{{IMAGE_URL}}", safeImage)
     .replace("{{WORDMARK_THEME}}", theme === "light" ? "wordmark--light" : "wordmark--dark")
     .replace("{{HEADLINE}}", headline)
     .replace("{{DESCRIPTION}}", description)
@@ -53,6 +64,32 @@ export async function renderPoster({ company, headline, description, imageUrl, t
 
   console.log("🧩 Step 4: Setting content...");
   await page.setContent(filledHTML, { waitUntil: "domcontentloaded" });
+
+console.log("🧩 Step 5A: Applying runtime color correction...");
+await page.evaluate((theme) => {
+  const wordmark = document.querySelector('.wordmark');
+  if (!wordmark) return;
+
+  // Force “B” red
+  const b = wordmark.querySelector('.w-b');
+  if (b) b.style.color = "#E53935";
+
+  // Apply theme class for consistency
+  wordmark.classList.remove('light', 'dark');
+  wordmark.classList.add(theme === 'dark' ? 'dark' : 'light');
+
+  // ✅ Explicitly set colors for all parts to ensure “Prime” matches “Eallisto”
+  const e = wordmark.querySelector('.w-eallisto');
+  const bp = wordmark.querySelector('.w-bprime');
+
+  const isDark = theme === 'dark';
+  const normalColor = isDark ? '#203354' : '#FFFFFF';
+
+  if (e) e.style.color = normalColor;
+  if (bp) bp.style.color = normalColor;
+}, theme);
+
+
 
   console.log("🧩 Step 5: Waiting for fonts and images...");
   try {
