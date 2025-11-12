@@ -1,0 +1,156 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
+
+html, body, * {
+  font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif !important;
+}
+
+
+/* ===== Base ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  margin: 0;
+  background: #fff;
+  font-family: 'Montserrat', system-ui, Segoe UI, Roboto, Arial, sans-serif;
+  color: #1f2937;
+}
+
+/* ===== Poster Container ===== */
+.poster {
+  width: 720px;
+  height: 1280px;
+  position: relative;
+  background: #fff;
+  overflow: hidden;
+}
+
+/* ===== Photo Section (top 850px) ===== */
+.photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 720px;
+  height: 850px; /* exact */
+  background: #000;
+  overflow: hidden;
+}
+
+/* Photo image */
+.photo-canvas {
+  width: 720px;
+  height: 850px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  filter: brightness(0.95);
+}
+
+/* ===== Wordmark (Eallisto BPrime) — final, minimal override ===== */
+.wordmark {
+  position: absolute;
+  top: 35px;
+  right: 31px;
+  display: flex;
+  align-items: baseline;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.w-eallisto {
+  font-size: 32px;
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.w-bprime {
+  font-size: 31px;
+  font-weight: 700;
+}
+
+/* B stays red always */
+.w-b {
+  color: #E53935 !important;
+  -webkit-text-fill-color: #E53935 !important;
+  text-fill-color: #E53935 !important;
+}
+
+/* Prime must explicitly follow theme — set directly and use !important */
+.w-prime {
+  color: inherit; /* fallback for other contexts */
+  -webkit-text-fill-color: inherit;
+}
+
+/* Dark theme: Eallisto & Prime -> blue */
+.wordmark--dark .w-eallisto,
+.wordmark--dark .w-prime {
+  color: #203354 !important;
+  -webkit-text-fill-color: #203354 !important;
+}
+
+/* Light theme: Eallisto & Prime -> white */
+.wordmark--light .w-eallisto,
+.wordmark--light .w-prime {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+
+/* ===== Headline ===== */
+.title {
+  position: absolute;
+  bottom: 60px; /* moved down for better balance */
+  left: 52px;
+  right: 87px;
+  color: #ffffff;
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: left;
+}
+/* ===== Bottom White Section ===== */
+.bottom {
+  position: absolute;
+  top: 850px;           /* starts immediately below photo */
+  left: 0;
+  width: 720px;
+  height: 430px;        /* total poster height = 1280px */
+  background: #ffffff;
+  z-index: 10;
+  overflow: visible;
+}
+
+/* ===== Date ===== */
+.date {
+  position: absolute;
+  top: 45px;
+  left: 52px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333333;
+}
+
+/* ===== Description ===== */
+.body {
+  position: absolute;
+  top: 105px;
+  left: 52px;
+  right: 25px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #000000;
+  text-align: left;
+}
+
+/* ===== Company Logos (mapped) ===== */
+.logo {
+  position: absolute;
+  display: block;
+}
+
+.logo-eallisto-informatics { left: 52px; bottom: 97px; width: 340px; }
+.logo-eallisto-projects    { left: 52px; bottom: 2px;  width: 250px; }
+.logo-eallisto-energies    { left: 52px; bottom: 57px; width: 205px; }
+
+/* ===== Typography ===== */
+.date, .body, .title, .wordmark {
+  font-family: 'Montserrat', sans-serif;
+}

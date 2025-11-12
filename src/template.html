@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Eallisto Poster</title>
+  <!-- ✅ Keep Montserrat font -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  {{CSS}}
+</head>
+
+<body>
+  <div class="poster">
+    
+    <!-- ===== Top Photo Section ===== -->
+    <div class="photo">
+      <img class="photo-canvas" src="{{IMAGE_URL}}" alt="Poster background" />
+
+      <!-- Wordmark -->
+      <div class="wordmark {{WORDMARK_THEME}}">
+        <span class="w-eallisto">Eallisto</span>
+        <span class="w-bprime"><span class="w-b">B</span>Prime</span>
+      </div>
+
+      <!-- Headline -->
+      <div class="title">{{HEADLINE}}</div>
+    </div>
+
+    <!-- ===== Bottom White Section ===== -->
+    <div class="bottom">
+      <div class="date">{{DATE}}</div>
+      <div class="body">{{DESCRIPTION}}</div>
+      <img src="{{LOGO_PATH}}" alt="{{COMPANY}}" class="logo {{LOGO_CLASS}}" />
+    </div>
+
+  </div>
+</body>
+</html>

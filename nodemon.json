@@ -1,0 +1,6 @@
+{
+  "watch": ["src"],
+  "ignore": ["src/output", "output", "*.png", "*.jpg"],
+  "ext": "js,json,mjs,cjs",
+  "exec": "node src/server.js"
+}

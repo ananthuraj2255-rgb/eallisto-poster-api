@@ -1,0 +1,23 @@
+{
+  "name": "eallisto-poster-api",
+  "version": "1.0.0",
+  "description": "Poster generation API for Eallisto BPrime using Puppeteer and Express",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "author": "Eallisto Labs",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0",
+    "fs-extra": "^11.3.2",
+    "node-fetch": "^3.3.2",
+    "path": "^0.12.7",
+    "puppeteer": "^24.29.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
