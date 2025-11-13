@@ -113,8 +113,12 @@ await page.evaluate((theme) => {
   await browser.close();
   console.log("✅ Step 8: Done!");
 
+  // return {
+  //   imageUrl: `/output/${fileName}`,
+  //   base64: `data:image/png;base64,${base64}`
+  // };
   return {
-    imageUrl: `/output/${fileName}`,
-    base64: `data:image/png;base64,${base64}`
-  };
+  filePath: outputPath
+};
+
 }

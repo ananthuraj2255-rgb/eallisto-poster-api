@@ -73,7 +73,7 @@ body {
 }
 
 .w-b {
-  color: #E53935; /* 🔴 Always red */
+  color: #E53935 !important; /* 🔴 Always red */
 }
 
 .w-prime {
@@ -81,26 +81,27 @@ body {
 }
 
 /* ===========================
-   Theme Variations
+   Theme Variations (FINAL)
 =========================== */
 
-/* 🌑 Dark Theme — Blue for Eallisto & Prime */
+/* 🌑 Dark Theme — Eallisto & Prime in blue */
 .wordmark.wordmark--dark .w-eallisto,
 .wordmark.wordmark--dark .w-prime {
-  color: #203354;
+  color: #203354 !important;
 }
 
-/* 🌕 Light Theme — White for Eallisto & Prime */
+/* 🌕 Light Theme — Eallisto & Prime in white */
 .wordmark.wordmark--light .w-eallisto,
 .wordmark.wordmark--light .w-prime {
-  color: #ffffff;
+  color: #ffffff !important;
 }
 
-/* 🔴 Force brand red for B in all themes */
-.wordmark.wordmark--light .w-b,
-.wordmark.wordmark--dark .w-b {
-  color: #E53935;
+/* 🔴 Reinforce B red in all cases */
+.wordmark.wordmark--dark .w-b,
+.wordmark.wordmark--light .w-b {
+  color: #E53935 !important;
 }
+
 
 
 /* ===========================
