@@ -1,4 +1,38 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
+/* @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"); */
+/* ========= Local Montserrat Fonts (Puppeteer Safe) ========= */
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/assets/Montserrat-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/assets/Montserrat-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/assets/Montserrat-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/assets/Montserrat-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* Apply Montserrat globally */
+body, .wordmark, .title, .date, .body {
+  font-family: 'Montserrat', sans-serif !important;
+}
 
 /* ===========================
    Base Styles
@@ -114,7 +148,7 @@ body {
   right: 87px;
   color: #ffffff;
   font-size: 38px;
-  font-weight: 750;
+  font-weight: 600;
   line-height: 1.1;
   text-align: left;
 }

@@ -1,4 +1,3 @@
-// src/server.js
 import express from "express";
 import path from "path";
 import fs from "fs-extra";
@@ -12,18 +11,20 @@ app.use(express.json({ limit: "10mb" }));
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Static folders
+// Serve static folders correctly
 app.use("/assets", express.static(path.join(__dirname, "assets")));
 app.use("/output", express.static(path.join(__dirname, "../output")));
 
-// Register API routes
+// API routes
 app.use("/", routes);
 
-// Default route (for health check)
+// Health check
 app.get("/", (req, res) => {
   res.json({ status: "Eallisto Poster API is live 🚀" });
 });
 
-// Start the server
+// Start server
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`✅ Server running on http://localhost:${PORT}`));
+app.listen(PORT, () =>
+  console.log(`✅ Server running on http://localhost:${PORT}`)
+);
